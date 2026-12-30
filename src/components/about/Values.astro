@@ -1,0 +1,30 @@
+---
+import copy from '../../data/copy.json';
+import SectionHeading from '../SectionHeading.astro';
+const values = copy.about.values;
+---
+
+<section id="values" class="w-full border-t border-border-light py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="mb-12 sm:mb-16">
+      <SectionHeading title={values.title} description={values.text} />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+      {values.cards.map((card) => (
+        <div data-reveal class="bg-white p-6 sm:p-8 rounded-xl border border-border-light flex flex-col justify-between hover:border-navy-brand/30 transition-colors">
+          <div>
+            <div class="size-10 rounded-lg bg-surface-subtle border border-border-light flex items-center justify-center text-navy-brand mb-5">
+              <span class="material-symbols-outlined text-2xl">{card.icon}</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-navy-brand mb-3">{card.title}</h3>
+            <p class="text-sm text-text-muted leading-relaxed">{card.text}</p>
+          </div>
+          <div class="mt-6 sm:mt-8 pt-4 border-t border-border-light">
+            <span class="text-navy-brand text-xs font-semibold tracking-wide uppercase">{card.tag}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

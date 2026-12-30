@@ -1,0 +1,40 @@
+---
+// Pick-one question, shown as tappable option cards.
+// The selected card is highlighted with pure CSS (has-checked:), no JavaScript.
+// Short options (like grades "7th", "8th") are laid out in a compact multi-column grid.
+// <RadioGroup name="entry.123" label="Are you a returning member?" options={['Yes', 'No']} required />
+import { labelClass, descriptionClass } from './fieldStyles';
+import OtherOption from './OtherOption.astro';
+
+interface Props {
+  name: string;
+  label: string;
+  options: string[];
+  description?: string;
+  hasOther?: boolean;
+  required?: boolean;
+  class?: string;
+}
+const { name, label, options, description, hasOther = false, required = false, class: className } = Astro.props;
+// Pick a column layout based on the longest option.
+const longest = Math.max(...options.map((o) => o.length));
+const columns =
+  longest <= 12 ? 'grid-cols-2 sm:grid-cols-4' : longest <= 20 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+---
+
+<fieldset class={className}>
+  <legend class={labelClass}>
+    {label}
+    {required && <span class="text-red-600" aria-hidden="true"> *</span>}
+  </legend>
+  {description && <span class={descriptionClass}>{description}</span>}
+  <div class:list={['grid gap-2.5', columns]}>
+    {options.map((option) => (
+      <label class="flex items-center gap-3 min-h-12 px-4 py-2 rounded-lg border border-border-light bg-white cursor-pointer transition-colors hover:border-slate-300 has-checked:border-navy-brand has-checked:bg-navy-brand/5 has-focus-visible:ring-2 has-focus-visible:ring-navy-brand/30">
+        <input type="radio" name={name} value={option} required={required} class="size-4 shrink-0 accent-navy-brand" />
+        <span class="text-sm text-slate-700">{option}</span>
+      </label>
+    ))}
+    {hasOther && <OtherOption name={name} inputType="radio" required={required} />}
+  </div>
+</fieldset>

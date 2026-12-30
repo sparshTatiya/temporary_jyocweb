@@ -1,0 +1,435 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Greater Washington DC • MD • Northern VA",
+      "title": "Empowering Jain Youth Across the Capital",
+      "subtitle": "A community of Jain teens across Maryland, DC, and Virginia, growing together through service, faith, and friendship.",
+      "primaryCta": {
+        "label": "Become a Member",
+        "href": "/signup#membership"
+      },
+      "secondaryCta": {
+        "label": "Learn More",
+        "href": "#mission"
+      }
+    },
+    "mission": {
+      "eyebrow": "Our Mission",
+      "title": "What is Jain Youth of the Capital?",
+      "paragraphs": [
+        "JYOC is a youth organization supported by the Jain Society of Metropolitan Washington (JSMW), bringing together Jain teens from across Maryland, DC, and Virginia.",
+        "Our goal is to integrate, educate, and empower Jain youth through community service, religious, and social activities."
+      ],
+      "link": {
+        "label": "Read our story",
+        "href": "/about"
+      },
+      "pillars": [
+        {
+          "icon": "volunteer_activism",
+          "title": "Community Service",
+          "text": "Adopt-a-Road cleanups, clothing drives, and school supply drives, with over 1,250 service hours donated and counting."
+        },
+        {
+          "icon": "spa",
+          "title": "Faith & Values",
+          "text": "Living Ahimsa, Anekantavada, and Aparigraha through discussions, Paryushan and Das Lakshan activities, and temple events."
+        },
+        {
+          "icon": "groups",
+          "title": "Friendship & Fellowship",
+          "text": "Diwali celebrations, holiday parties, lock-ins, and outings that build friendships across the Jain community."
+        }
+      ]
+    },
+    "upcoming": {
+      "eyebrow": "Calendar",
+      "title": "Upcoming Events",
+      "link": {
+        "label": "All Events",
+        "href": "/events"
+      },
+      "rsvpLabel": "RSVP",
+      "emptyText": "No upcoming events right now. Follow us on Instagram to hear about the next one!"
+    },
+    "past": {
+      "eyebrow": "Archives",
+      "title": "Past Highlights"
+    },
+    "buddy": {
+      "eyebrow": "Mentorship Initiative",
+      "title": "JYOC Buddy Program",
+      "paragraphs": [
+        "Since 2016, the Buddy Program has brought younger Jains and JYOC members together at events throughout the year.",
+        "Little Buddies gain older friends and role models they can look up to and ask anything, from leading a Jain life to doing well in school."
+      ],
+      "roles": [
+        {
+          "icon": "child_care",
+          "eyebrow": "Ages 7–12",
+          "title": "Little Buddies",
+          "text": "Younger Jains who join buddy events, make new friends, and learn from older role models."
+        },
+        {
+          "icon": "diversity_3",
+          "eyebrow": "Ages 13–19",
+          "title": "Big Buddies",
+          "text": "JYOC members who spend time with Little Buddies at events as friends, mentors, and role models."
+        }
+      ],
+      "pastTitle": "Past Buddy Events"
+    },
+    "join": {
+      "eyebrow": "Get Involved",
+      "title": "Join JYOC",
+      "text": "Choose the sign-up that fits your age.",
+      "options": [
+        {
+          "eyebrow": "Ages 13–19",
+          "title": "JYOC Membership",
+          "text": "Join Jain teens across MD, DC, and VA for service projects, religious events, and social activities all year.",
+          "cta": {
+            "label": "Become a Member",
+            "href": "/signup#membership"
+          }
+        },
+        {
+          "eyebrow": "Ages 7–12",
+          "title": "Little Buddy",
+          "text": "Sign up younger Jains for the Buddy Program to join buddy events and get to know JYOC members.",
+          "cta": {
+            "label": "Sign Up as a Little Buddy",
+            "href": "/signup#buddy"
+          }
+        }
+      ]
+    }
+  },
+  "about": {
+    "intro": {
+      "title": "Our Mission & Vision",
+      "lead": "Jain Youth of the Capital (JYOC) is a youth organization supported by the Jain Society of Metropolitan Washington (JSMW), bringing together Jain teens from across Maryland, DC, and Virginia.",
+      "body": "Our goal is to integrate, educate, and empower Jain youth through community service, religious, and social activities. Led by a youth board, JYOC creates a place where young Jains can build friendships, put Jain values like Ahimsa into action, and grow into leaders in our community.",
+      "image": "/images/placeholders/placeholder-about.jpg",
+      "primaryCta": {
+        "label": "Meet the Board",
+        "href": "#board"
+      },
+      "secondaryCta": {
+        "label": "Our Principles",
+        "href": "#values"
+      }
+    },
+    "values": {
+      "title": "Principles Guiding Our Community",
+      "text": "Every JYOC event, from service projects to celebrations, is grounded in these three pillars.",
+      "cards": [
+        {
+          "icon": "spa",
+          "title": "Ahimsa & Compassion",
+          "text": "Practicing non-violence and care for all living beings through service, mindful choices, and respect for one another.",
+          "tag": "Foundation"
+        },
+        {
+          "icon": "diversity_3",
+          "title": "Community & Friendship",
+          "text": "Building lasting friendships among Jain youth across MD, DC, and VA, and connecting younger and older members through the Buddy Program.",
+          "tag": "Community"
+        },
+        {
+          "icon": "workspace_premium",
+          "title": "Youth Leadership",
+          "text": "JYOC is run by teens, for teens. Board members and members plan events, lead drives, and learn to lead with Jain values.",
+          "tag": "Action"
+        }
+      ]
+    },
+    "board": {
+      "title": "Executive Board",
+      "text": "The youth leaders who plan JYOC's events, service projects, and programs each year."
+    },
+    "impact": {
+      "title": "Our Impact",
+      "text": "What our members have accomplished together.",
+      "stats": [
+        {
+          "value": "1,250+",
+          "label": "Service Hours Donated",
+          "detail": "Adopt-a-Road cleanups, drives, and community projects."
+        },
+        {
+          "value": "2,000+",
+          "label": "Items Collected",
+          "detail": "At our 2022 Clothing Drive for Planet Aid."
+        },
+        {
+          "value": "2016",
+          "label": "Buddy Program Founded",
+          "detail": "Connecting younger Jains with JYOC members ever since."
+        }
+      ]
+    },
+    "cta": {
+      "title": "There's a Place for You in JYOC",
+      "text": "Whether you want to give back through seva, connect with your Jain community, or make new friends, we'd love to have you.",
+      "primaryCta": {
+        "label": "Become a Member",
+        "href": "/signup#membership"
+      },
+      "secondaryCta": {
+        "label": "Explore the Buddy Program",
+        "href": "/#buddy"
+      }
+    }
+  },
+  "events": {
+    "title": "Events",
+    "description": "From Adopt-a-Road cleanups and donation drives to Diwali celebrations and buddy outings, here's everything JYOC has been up to.",
+    "upcomingTitle": "Upcoming Events",
+    "archiveTitle": "Past Events",
+    "allYearsLabel": "All Years",
+    "searchPlaceholder": "Search events or locations",
+    "typeOptions": [
+      {
+        "value": "all",
+        "label": "All Events"
+      },
+      {
+        "value": "buddy",
+        "label": "Buddy Events"
+      }
+    ],
+    "sortOptions": [
+      {
+        "value": "newest",
+        "label": "Most Recent"
+      },
+      {
+        "value": "oldest",
+        "label": "Oldest First"
+      }
+    ],
+    "pageSize": 9,
+    "showMoreLabel": "Show More Events",
+    "emptyText": "No events match your search.",
+    "clearLabel": "Clear Filters",
+    "eyebrow": "Events & Activities",
+    "stats": {
+      "upcoming": "Upcoming",
+      "past": "Past events",
+      "since": "First event"
+    },
+    "registerCta": {
+      "label": "Register",
+      "href": "/signup#events"
+    },
+    "browseCta": {
+      "label": "Browse Past Events",
+      "href": "#archive"
+    },
+    "nextUp": {
+      "label": "Next up",
+      "seeAllLabel": "See all upcoming",
+      "seeAllHref": "#upcoming",
+      "noneTitle": "No events scheduled yet",
+      "noneText": "New events are posted here and on Instagram. Check back soon!"
+    }
+  },
+  "contact": {
+    "eyebrow": "Questions & Ideas",
+    "title": "Get in Touch",
+    "description": "Have a question, an event idea, or want to collaborate with Jain Youth of the Capital? Send us a message and our board will get back to you.",
+    "form": {
+      "title": "Send a Message",
+      "description": "Your message goes straight to the JYOC inbox, and we'll reply to the email you enter below.",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "e.g. Arihant Shah"
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "you@example.com"
+        },
+        "subject": {
+          "label": "Subject",
+          "placeholder": "Event question, collaboration, or general question"
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Share your question, idea, or anything else...",
+          "maxLength": 800
+        }
+      },
+      "submitLabel": "Send Message",
+      "deliveryNote": "Delivered to the JYOC inbox",
+      "sendingLabel": "Sending...",
+      "successTitle": "Message sent!",
+      "successText": "Thanks for reaching out. We'll reply to {email} as soon as we can.",
+      "sendAnotherLabel": "Send another message",
+      "errorText": "Sorry, your message couldn't be sent. Please try again, or email us directly at"
+    },
+    "social": {
+      "eyebrow": "Stay Connected",
+      "text": "See photos from our events, get reminders about upcoming activities, and stay in the loop.",
+      "links": [
+        {
+          "icon": "photo_camera",
+          "label": "Instagram",
+          "detail": "@jainyouthofthecapital",
+          "key": "instagram"
+        }
+      ]
+    },
+    "details": [
+      {
+        "icon": "alternate_email",
+        "eyebrow": "Email Us",
+        "title": "JYOC@jainsocietyDC.org",
+        "text": "For questions, event ideas, and partnerships.",
+        "href": "mailto:JYOC@jainsocietyDC.org"
+      },
+      {
+        "icon": "location_on",
+        "eyebrow": "Where We Meet",
+        "title": "JSMW Temple, Beltsville, MD",
+        "text": "4241 Ammendale Rd, Beltsville, MD 20705",
+        "href": "https://www.google.com/maps/search/?api=1&query=4241+Ammendale+Rd+Beltsville+MD+20705",
+        "linkLabel": "Get directions"
+      },
+      {
+        "icon": "schedule",
+        "eyebrow": "Response Time",
+        "title": "Within a few days",
+        "text": "Our board members are student volunteers, so thanks for your patience!"
+      }
+    ]
+  },
+  "signup": {
+    "eyebrow": "Greater Washington DC • MD • VA",
+    "title": "Get Involved with JYOC",
+    "description": "Become a member, sign up a Little Buddy, or register for an upcoming event.",
+    "tabs": [
+      {
+        "id": "membership",
+        "label": "Membership",
+        "shortLabel": "Membership",
+        "icon": "how_to_reg"
+      },
+      {
+        "id": "buddy",
+        "label": "Buddy Program",
+        "shortLabel": "Buddies",
+        "icon": "handshake"
+      },
+      {
+        "id": "events",
+        "label": "Upcoming Events",
+        "shortLabel": "Events",
+        "icon": "event"
+      }
+    ],
+    "privacyNote": "Your responses go directly to the JYOC board.",
+    "questions": {
+      "title": "Questions?",
+      "text": "Not sure which sign-up is right for you? Reach out and we'll help.",
+      "linkLabel": "Contact us",
+      "href": "/contact"
+    },
+    "membership": {
+      "sidebar": {
+        "title": "Why Join JYOC",
+        "subtitle": "What being a member looks like",
+        "items": [
+          {
+            "icon": "volunteer_activism",
+            "title": "Community Service",
+            "text": "Adopt-a-Road cleanups, donation drives, and service hours."
+          },
+          {
+            "icon": "spa",
+            "title": "Faith & Culture",
+            "text": "Paryushan and Das Lakshan activities, discussions, and temple events."
+          },
+          {
+            "icon": "groups",
+            "title": "Friendships",
+            "text": "Diwali celebrations, holiday parties, and outings with Jain teens."
+          },
+          {
+            "icon": "diversity_3",
+            "title": "Be a Big Buddy",
+            "text": "Be a role model for younger Jains in our Buddy Program."
+          }
+        ]
+      }
+    },
+    "buddy": {
+      "sidebar": {
+        "title": "How It Works",
+        "subtitle": "For Little Buddies, ages 7–12",
+        "items": [
+          {
+            "icon": "edit_note",
+            "title": "Sign up",
+            "text": "A parent or guardian fills out the form."
+          },
+          {
+            "icon": "mail",
+            "title": "Hear from us",
+            "text": "We'll share details about upcoming buddy events."
+          },
+          {
+            "icon": "celebration",
+            "title": "Join the fun",
+            "text": "Games, crafts, and outings with JYOC members."
+          }
+        ]
+      },
+      "bigBuddy": {
+        "title": "Want to be a Big Buddy?",
+        "text": "Big Buddies are JYOC members (ages 13–19). Sign up for membership and let us know you're interested!",
+        "linkLabel": "Go to Membership",
+        "href": "#membership"
+      }
+    },
+    "events": {
+      "title": "Register for an Event",
+      "description": "Choose an event to see its sign-up form.",
+      "pickerLabel": "Choose an event",
+      "chooseHint": "Select an event above to continue.",
+      "submitLabel": "Register",
+      "emptyText": "No events are open for registration right now. Check back soon, or follow us on Instagram for updates!",
+      "sidebar": {
+        "title": "Event Sign-Ups",
+        "subtitle": "Good to know",
+        "items": [
+          {
+            "icon": "event",
+            "title": "One form per event",
+            "text": "Each event has its own short sign-up."
+          },
+          {
+            "icon": "schedule",
+            "title": "Sign up early",
+            "text": "It helps the board plan supplies, food, and rides."
+          },
+          {
+            "icon": "volunteer_activism",
+            "title": "Service hours",
+            "text": "Many events count toward service hours."
+          }
+        ]
+      },
+      "unavailableText": "Registration for this event isn't available yet. Please check back soon, or email us to sign up:"
+    },
+    "status": {
+      "sendingLabel": "Submitting...",
+      "successTitle": "You're all set!",
+      "successText": "Thanks for signing up! The JYOC board will be in touch soon.",
+      "againLabel": "Submit another response",
+      "errorText": "Sorry, your response couldn't be submitted. Please check your connection and try again, or email us at",
+      "checkboxRequired": "Please choose at least one option."
+    }
+  }
+}

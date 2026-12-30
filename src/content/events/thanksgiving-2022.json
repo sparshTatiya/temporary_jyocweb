@@ -1,0 +1,11 @@
+{
+  "title": "Thanksgiving Event",
+  "event_date": "2022-11-19",
+  "location": "JSMW",
+  "thumbnail": "/images/placeholders/placeholder-2.jpg",
+  "summary": "A Thanksgiving jaap followed by a completely Jain Thanksgiving-style dinner and fun activities.",
+  "is_buddy_event": false,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

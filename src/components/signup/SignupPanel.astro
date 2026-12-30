@@ -1,0 +1,36 @@
+---
+// One tab's content: a form card on the left (default slot) and a sidebar on the right ("aside" slot).
+// The sidebar always ends with the shared "Questions?" card.
+import copy from '../../data/copy.json';
+
+interface Props {
+  id: string; // matches the tab id, e.g. "membership"
+  title: string;
+  description: string;
+  hidden?: boolean;
+}
+const { id, title, description, hidden = false } = Astro.props;
+const q = copy.signup.questions;
+---
+
+<div id={`panel-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={hidden} class="signup-panel animate-fade-in grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+  <section class="lg:col-span-8 bg-white rounded-xl border border-border-light shadow-sm p-6 sm:p-10">
+    <div class="border-b border-border-light pb-5 mb-8">
+      <h2 class="font-display text-2xl font-semibold text-navy-brand tracking-tight">{title}</h2>
+      <p class="text-sm text-text-muted mt-1">{description}</p>
+    </div>
+    <slot />
+  </section>
+
+  <aside class="lg:col-span-4 flex flex-col gap-6">
+    <slot name="aside" />
+    <div class="bg-surface-subtle rounded-xl border border-border-light p-6">
+      <h3 class="font-display text-lg font-semibold text-navy-brand">{q.title}</h3>
+      <p class="mt-2 text-sm text-text-muted leading-relaxed">{q.text}</p>
+      <a href={q.href} class="inline-flex items-center gap-1 mt-3 py-2 text-sm font-semibold text-navy-brand hover:underline underline-offset-4">
+        {q.linkLabel}
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+  </aside>
+</div>

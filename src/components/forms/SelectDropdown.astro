@@ -1,0 +1,33 @@
+---
+// A labeled dropdown menu with a custom arrow.
+// <SelectDropdown name="entry.123" label="Grade" options={['9th', '10th']} required />
+import { fieldClass, labelClass, descriptionClass } from './fieldStyles';
+
+interface Props {
+  name: string;
+  label: string;
+  options: string[];
+  id?: string;
+  description?: string;
+  placeholder?: string;
+  required?: boolean;
+  class?: string;
+}
+const { name, label, options, description, placeholder = 'Select an option', required = false, class: className } = Astro.props;
+const id = Astro.props.id ?? `field-${name}`;
+---
+
+<div class={className}>
+  <label for={id} class={labelClass}>
+    {label}
+    {required && <span class="text-red-600" aria-hidden="true"> *</span>}
+  </label>
+  {description && <span class={descriptionClass}>{description}</span>}
+  <div class="relative">
+    <select id={id} name={name} required={required} class:list={[fieldClass, 'h-12 pr-10 appearance-none cursor-pointer invalid:text-slate-400']}>
+      <option value="" disabled selected>{placeholder}</option>
+      {options.map((option) => <option value={option} class="text-slate-900">{option}</option>)}
+    </select>
+    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-lg text-text-muted pointer-events-none">expand_more</span>
+  </div>
+</div>

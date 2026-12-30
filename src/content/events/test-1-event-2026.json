@@ -1,0 +1,12 @@
+{
+  "title": "Test #1 Event",
+  "event_date": "2026-11-15",
+  "start_time": "13:04",
+  "location": "123 Jain dr",
+  "thumbnail": "",
+  "summary": "This is a test event to check if the admin page works.",
+  "is_buddy_event": true,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

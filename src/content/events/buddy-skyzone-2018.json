@@ -1,0 +1,11 @@
+{
+  "title": "SkyZone Buddy Outing",
+  "event_date": "2018-01-21",
+  "location": "JSMW",
+  "thumbnail": "/images/placeholders/placeholder-6.jpg",
+  "summary": "All the buddies spent a fun afternoon jumping and challenging each other at the trampoline park.",
+  "is_buddy_event": true,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

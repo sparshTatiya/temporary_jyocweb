@@ -1,0 +1,72 @@
+---
+// One event card. Three styles:
+//   variant="upcoming" -> full date (+ time), location, and an RSVP link if registration is open
+//   variant="past"     -> month + year only (Home page carousels)
+//   variant="archive"  -> full date + location (Events page archive)
+import site from '../data/site.json';
+import copy from '../data/copy.json';
+import { formatEventDate, formatMonthYear, type JyocEvent } from '../lib/events';
+
+interface Props {
+  event: JyocEvent;
+  variant?: 'upcoming' | 'past' | 'archive';
+  class?: string;
+}
+const { event, variant = 'upcoming', class: className } = Astro.props;
+const isUpcoming = variant === 'upcoming';
+const isArchive = variant === 'archive';
+---
+
+<article data-reveal class:list={['flex flex-col rounded-xl bg-white border border-border-light overflow-hidden transition-colors hover:border-slate-300', className]}>
+  <!-- Photo (falls back to a navy tile with the logo if the event has no photo) -->
+  <div class:list={['w-full shrink-0 overflow-hidden bg-slate-100', isUpcoming ? 'h-44' : 'h-48']}>
+    {event.thumbnail ? (
+      <img src={event.thumbnail} alt="" class="size-full object-cover" loading="lazy" />
+    ) : (
+      <div class="size-full grid place-items-center bg-navy-brand">
+        <img src={site.logo} alt="" class="size-20 opacity-60" loading="lazy" />
+      </div>
+    )}
+  </div>
+
+  <div class:list={['flex-1 flex flex-col justify-between', isArchive ? 'p-5' : 'p-6']}>
+    <div>
+      {isArchive ? (
+        <>
+          <p class="flex items-center gap-1.5 text-xs font-medium text-text-muted mb-2">
+            <span class="material-symbols-outlined text-sm">calendar_today</span>
+            {formatEventDate(event)}
+          </p>
+          <h3 class="font-display font-semibold text-lg text-navy-brand leading-snug mb-1.5">{event.title}</h3>
+          <p class="flex items-center gap-1.5 text-xs text-text-muted mb-3">
+            <span class="material-symbols-outlined text-sm">location_on</span>
+            <span class="truncate">{event.location}</span>
+          </p>
+          <p class="text-sm text-text-muted leading-relaxed line-clamp-3">{event.summary}</p>
+        </>
+      ) : (
+        <>
+          <span class:list={['text-xs text-text-muted', isUpcoming ? 'font-semibold uppercase tracking-wider' : 'font-medium']}>
+            {isUpcoming ? formatEventDate(event) : formatMonthYear(event)}
+          </span>
+          <h3 class="font-display font-semibold text-lg text-navy-brand mt-1 mb-2">{event.title}</h3>
+          <p class:list={['text-sm text-text-muted leading-relaxed', isUpcoming && 'line-clamp-2 mb-4']}>{event.summary}</p>
+        </>
+      )}
+    </div>
+
+    {isUpcoming && (
+      <div class="pt-4 border-t border-border-light flex items-center justify-between gap-3">
+        <span class="text-xs text-text-muted flex items-center gap-1 min-w-0">
+          <span class="material-symbols-outlined text-sm text-navy-brand">location_on</span>
+          <span class="truncate">{event.location}</span>
+        </span>
+        {event.is_active_registration && (
+          <a href={`/signup#events/${event.slug}`} class="shrink-0 -my-3 py-3 text-xs font-semibold text-navy-brand hover:underline">
+            {copy.home.upcoming.rsvpLabel} →
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>

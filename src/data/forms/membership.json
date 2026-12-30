@@ -1,0 +1,207 @@
+{
+  "_source": "Google Form 'JYOC Membership Form': https://docs.google.com/forms/d/e/1FAIpQLSfymor2bqllb9OslDR-rbCaPB2k1QirvKXtPWG5U2mcGKQOYQ/viewform . Entry ids and option text must match the Google Form exactly. Question order/labels on the website can differ.",
+  "title": "Membership Registration",
+  "description": "Register for the Jain Youth of the Capital, the youth group of the Jain Society of Metropolitan Washington.",
+  "submitLabel": "Complete Registration",
+  "gform_endpoint_url": "https://docs.google.com/forms/d/e/1FAIpQLSfymor2bqllb9OslDR-rbCaPB2k1QirvKXtPWG5U2mcGKQOYQ/formResponse",
+  "successTitle": "Welcome to JYOC!",
+  "successText": "Your membership registration has been submitted. The JYOC board will be in touch soon.",
+  "fields": [
+    {
+      "id": "entry.1060983626",
+      "question": "First Name",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.1590249359",
+      "question": "Last Name",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.281533165",
+      "question": "Email",
+      "type": "short_answer",
+      "required": true,
+      "half": true,
+      "inputType": "email",
+      "placeholder": "you@example.com"
+    },
+    {
+      "id": "entry.1687430571",
+      "question": "Phone Number",
+      "type": "short_answer",
+      "required": true,
+      "half": true,
+      "inputType": "tel",
+      "placeholder": "(123)-456-7890"
+    },
+    {
+      "id": "entry.1656679554",
+      "question": "What type of membership are you applying for?",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "Youth Member (Ages 13-19)",
+        "Alumni Member (Ages 20-24)"
+      ]
+    },
+    {
+      "id": "entry.1674885649",
+      "question": "Date of Birth",
+      "type": "date",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.1514175990",
+      "question": "Grade",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "7th",
+        "8th",
+        "9th",
+        "10th",
+        "11th",
+        "12th",
+        "College",
+        "Post-Undergraduate"
+      ],
+      "hasOther": true
+    },
+    {
+      "id": "entry.588425756",
+      "question": "Street Address",
+      "type": "short_answer",
+      "required": true
+    },
+    {
+      "id": "entry.1153248075",
+      "question": "City",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.2127332049",
+      "question": "Zip Code",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.1326714666",
+      "question": "State",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "MD",
+        "VA",
+        "DC"
+      ],
+      "hasOther": true
+    },
+    {
+      "question": "Parent Contacts",
+      "type": "section",
+      "description": "Only required if you are applying for Youth Membership (not Alumni)."
+    },
+    {
+      "id": "entry.8602465",
+      "question": "Parent 1 - Name (last, first)",
+      "type": "short_answer",
+      "required": false
+    },
+    {
+      "id": "entry.177992346",
+      "question": "Parent 1 - Email",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "email"
+    },
+    {
+      "id": "entry.2112647150",
+      "question": "Parent 1 - Phone Number",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "tel",
+      "placeholder": "(123)-456-7890"
+    },
+    {
+      "id": "entry.1982378597",
+      "question": "Parent 2 - Name (last, first)",
+      "type": "short_answer",
+      "required": false
+    },
+    {
+      "id": "entry.262712393",
+      "question": "Parent 2 - Email",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "email"
+    },
+    {
+      "id": "entry.758843952",
+      "question": "Parent 2 - Phone Number",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "tel",
+      "placeholder": "(123)-456-7890"
+    },
+    {
+      "id": "entry.1209124618",
+      "question": "Is at least one of your parents a member of Jain Society of Metropolitan Washington?",
+      "type": "radio",
+      "required": false,
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "description": "If your parent is not a member of Jain Society of Metropolitan Washington, then you will have to pay a $25 membership fee."
+    },
+    {
+      "id": "entry.637884825",
+      "question": "What field does parent 1 work in?",
+      "type": "paragraph",
+      "required": false,
+      "description": "Just in case we need help/mentorship in a specific field for one of our projects."
+    },
+    {
+      "id": "entry.598604518",
+      "question": "What field does parent 2 work in?",
+      "type": "paragraph",
+      "required": false
+    },
+    {
+      "question": "Interests",
+      "type": "section",
+      "description": "Tell us about what you want to do in the youth group!"
+    },
+    {
+      "id": "entry.2054460823",
+      "question": "What type(s) of events would you be interested in attending/volunteering for?",
+      "type": "checkbox",
+      "required": true,
+      "options": [
+        "Community/Temple Service",
+        "Jain Awareness/Religious Activities",
+        "Jain Unity/Social Events"
+      ],
+      "hasOther": true
+    },
+    {
+      "id": "entry.2008770127",
+      "question": "What events would you like to see us plan for the youth group?",
+      "type": "paragraph",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+---
+// A labeled multi-line text area, with an optional live character counter.
+// <LongTextInput name="message" label="Message" maxlength={800} showCount required />
+import { fieldClass, labelClass, descriptionClass } from './fieldStyles';
+
+interface Props {
+  name: string;
+  label: string;
+  id?: string;
+  description?: string;
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+  maxlength?: number;
+  showCount?: boolean;
+  class?: string;
+}
+const { name, label, description, placeholder, required = false, rows = 6, maxlength, showCount = false, class: className } = Astro.props;
+const id = Astro.props.id ?? `field-${name}`;
+---
+
+<div class={className}>
+  <div class="flex items-baseline justify-between">
+    <label for={id} class={labelClass}>
+      {label}
+      {required && <span class="text-red-600" aria-hidden="true"> *</span>}
+    </label>
+    {showCount && maxlength && (
+      <span class="char-count text-xs text-text-muted" data-for={id}>0 / {maxlength}</span>
+    )}
+  </div>
+  {description && <span class={descriptionClass}>{description}</span>}
+  <textarea
+    id={id}
+    name={name}
+    rows={rows}
+    placeholder={placeholder}
+    required={required}
+    maxlength={maxlength}
+    class:list={[fieldClass, 'py-3 resize-y min-h-28']}
+  ></textarea>
+</div>
+
+<script>
+  // Live "123 / 800" counters for any textarea that has one.
+  document.querySelectorAll<HTMLElement>('.char-count').forEach((counter) => {
+    const textarea = document.getElementById(counter.dataset.for!) as HTMLTextAreaElement;
+    const update = () => (counter.textContent = `${textarea.value.length} / ${textarea.maxLength}`);
+    textarea.addEventListener('input', update);
+    update();
+  });
+</script>

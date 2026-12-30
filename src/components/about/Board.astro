@@ -1,0 +1,41 @@
+---
+// Board grid, built from src/data/board.json (list order = display order).
+// Phones: compact rows (photo on the left). Larger screens: grid of square photos.
+import copy from '../../data/copy.json';
+import site from '../../data/site.json';
+import { getCollection } from 'astro:content';
+import SectionHeading from '../SectionHeading.astro';
+
+const text = copy.about.board;
+const members = (await getCollection('board')).sort((a, b) => a.id.localeCompare(b.id)).map((entry) => entry.data);
+---
+
+<section id="board" class="w-full border-t border-border-light py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="mb-12 sm:mb-16">
+      <SectionHeading title={text.title} description={text.text} />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {members.map((member) => (
+        <div data-reveal class="flex items-start gap-4 sm:flex-col sm:gap-0">
+          <!-- Photo (falls back to the logo on navy if there's no photo yet) -->
+          <div class="size-20 shrink-0 sm:size-auto sm:w-full aspect-square rounded-lg overflow-hidden border border-border-light sm:mb-4">
+            {member.profile_photo ? (
+              <img src={member.profile_photo} alt={member.full_name} class="size-full object-cover" loading="lazy" />
+            ) : (
+              <div class="size-full grid place-items-center bg-navy-brand">
+                <img src={site.logo} alt="" class="w-1/2 opacity-60" loading="lazy" />
+              </div>
+            )}
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-display text-lg font-bold text-navy-brand">{member.full_name}</h3>
+            <p class="text-xs font-semibold text-navy-brand/80 mt-0.5 mb-2 uppercase tracking-wide">{member.role}</p>
+            {member.bio && <p class="text-sm text-text-muted leading-relaxed">{member.bio}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

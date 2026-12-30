@@ -1,0 +1,37 @@
+---
+import copy from '../../data/copy.json';
+const hero = copy.home.hero;
+---
+
+<section class="relative w-full overflow-hidden bg-white border-b border-border-light">
+  <!-- Mandir photo: softened color + a very slight blur (also hides the photo's low resolution) -->
+  <img
+    src="/images/mandir.jpg"
+    alt=""
+    class="absolute inset-0 size-full object-cover scale-105 saturate-[0.6] blur-[2.5px] pointer-events-none select-none"
+    fetchpriority="high"
+  />
+  <!-- White wash over the photo: keeps it visible but quiet, fading to white at the bottom -->
+  <div class="absolute inset-0 bg-linear-to-b from-white/75 via-white/65 to-white pointer-events-none"></div>
+  <!-- White glow right behind the text, so the headline stays easy to read over the photo -->
+  <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_55%_50%_at_50%_48%,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.6)_55%,rgba(255,255,255,0)_100%)]"></div>
+
+  <!-- Entrance: each piece fades up, 80ms after the previous one (animate-fade-up + --delay, see global.css) -->
+  <div class="relative max-w-4xl mx-auto px-6 py-20 sm:py-36 text-center flex flex-col items-center">
+    <span class="animate-fade-up text-sm font-semibold uppercase tracking-[0.18em] text-navy-brand/80 mb-4 text-balance">{hero.eyebrow}</span>
+    <h1 style="--delay: 80ms" class="animate-fade-up font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-navy-brand tracking-tight leading-[1.1] mb-6 text-balance">
+      {hero.title}
+    </h1>
+    <p style="--delay: 160ms" class="animate-fade-up text-lg sm:text-xl text-slate-800 max-w-2xl leading-relaxed mb-10">{hero.subtitle}</p>
+
+    <!-- Buttons stack full-width on phones, sit side by side on larger screens -->
+    <div style="--delay: 240ms" class="animate-fade-up flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+      <a href={hero.primaryCta.href} class="btn-motion inline-flex items-center justify-center h-14 px-8 rounded-lg bg-navy-brand text-white text-base font-semibold hover:bg-navy-hover transition-colors shadow-md">
+        {hero.primaryCta.label}
+      </a>
+      <a href={hero.secondaryCta.href} class="btn-motion inline-flex items-center justify-center h-14 px-8 rounded-lg bg-white border border-navy-brand/30 text-navy-brand text-base font-semibold hover:border-navy-brand transition-colors shadow-sm">
+        {hero.secondaryCta.label}
+      </a>
+    </div>
+  </div>
+</section>

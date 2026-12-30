@@ -1,0 +1,28 @@
+---
+// Closing call-to-action: Membership (13–19) or Little Buddy (7–12).
+import copy from '../../data/copy.json';
+import SectionHeading from '../SectionHeading.astro';
+const join = copy.home.join;
+---
+
+<section id="join" class="w-full py-20 sm:py-28 bg-white">
+  <div class="max-w-4xl mx-auto px-6 sm:px-8">
+    <SectionHeading eyebrow={join.eyebrow} title={join.title} align="center" size="lg" />
+    <p class="mt-4 mb-10 text-center text-sm sm:text-base text-text-muted">{join.text}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      {join.options.map((option) => (
+        <div data-reveal class="p-6 sm:p-8 rounded-xl bg-white border border-border-light hover:border-slate-300 transition-colors flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-semibold text-text-muted">{option.eyebrow}</span>
+            <h3 class="font-display font-semibold text-xl text-navy-brand mt-1 mb-2">{option.title}</h3>
+            <p class="text-sm text-text-muted leading-relaxed mb-6">{option.text}</p>
+          </div>
+          <a href={option.cta.href} class="btn-motion inline-flex items-center justify-center w-full h-12 px-4 rounded-lg bg-navy-brand text-white text-sm font-semibold hover:bg-navy-hover transition-colors">
+            {option.cta.label}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

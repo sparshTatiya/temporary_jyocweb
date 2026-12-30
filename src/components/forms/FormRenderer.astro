@@ -1,0 +1,197 @@
+---
+// Builds a whole form from a list of fields (see src/lib/forms.ts for the field format),
+// and submits the answers to a Google Form (see src/lib/googleForms.ts).
+//
+// Each field's "type" picks which input component is used:
+//   short_answer -> ShortTextInput    paragraph -> LongTextInput
+//   radio        -> RadioGroup        checkbox  -> CheckboxGroup
+//   dropdown     -> SelectDropdown
+import ShortTextInput from './ShortTextInput.astro';
+import LongTextInput from './LongTextInput.astro';
+import RadioGroup from './RadioGroup.astro';
+import CheckboxGroup from './CheckboxGroup.astro';
+import SelectDropdown from './SelectDropdown.astro';
+import copy from '../../data/copy.json';
+import site from '../../data/site.json';
+import { toDomId, type FormField } from '../../lib/forms';
+
+interface Props {
+  formId: string; // unique per page, e.g. "membership"
+  fields: FormField[];
+  submitLabel: string;
+  note?: string; // small text under the submit button
+  endpoint?: string; // Google Form ".../formResponse" URL
+  successTitle?: string; // overrides the default "You're all set!"
+  successText?: string;
+}
+const { formId, fields, submitLabel, note, endpoint = '' } = Astro.props;
+const status = copy.signup.status;
+const successTitle = Astro.props.successTitle ?? status.successTitle;
+const successText = Astro.props.successText ?? status.successText;
+// Each "section" starts a new Google Form page; Google needs the page count (see googleForms.ts).
+const pageCount = 1 + fields.filter((f) => f.type === 'section').length;
+---
+
+<div class="jyoc-form-wrap">
+  <!-- The form. data-* attributes pass the Google Form URL and page count to the script below. -->
+  <form id={toDomId('form', formId)} class="jyoc-form grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6" data-endpoint={endpoint} data-pages={pageCount}>
+    {fields.map((field) => {
+      // Section heading (not a question)
+      if (field.type === 'section') {
+        return (
+          <div class="sm:col-span-2 pt-6 mt-2 border-t border-border-light">
+            <h3 class="font-display text-lg font-semibold text-navy-brand">{field.question}</h3>
+            {field.description && <p class="mt-1 text-sm text-text-muted leading-relaxed">{field.description}</p>}
+          </div>
+        );
+      }
+      const name = field.id ?? '';
+      const common = {
+        name,
+        label: field.question,
+        description: field.description,
+        required: field.required ?? false,
+        class: field.half ? 'sm:col-span-1' : 'sm:col-span-2',
+      };
+      const id = toDomId(formId, name);
+      switch (field.type) {
+        case 'paragraph':
+          return <LongTextInput {...common} id={id} placeholder={field.placeholder} rows={4} />;
+        case 'radio':
+          return <RadioGroup {...common} options={field.options ?? []} hasOther={field.hasOther} />;
+        case 'checkbox':
+          return <CheckboxGroup {...common} options={field.options ?? []} hasOther={field.hasOther} />;
+        case 'dropdown':
+          return <SelectDropdown {...common} id={id} options={field.options ?? []} placeholder={field.placeholder} />;
+        case 'date':
+          return <ShortTextInput {...common} id={id} type="date" />;
+        default:
+          return <ShortTextInput {...common} id={id} type={field.inputType} placeholder={field.placeholder} />;
+      }
+    })}
+
+    <!-- Error message (hidden unless sending fails) -->
+    <p class="form-error animate-fade-in sm:col-span-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert" hidden>
+      {status.errorText} <a href={`mailto:${site.email}`} class="font-semibold underline">{site.email}</a>.
+    </p>
+
+    <div class="sm:col-span-2 pt-2 flex flex-col gap-3">
+      <button
+        type="submit"
+        data-label={submitLabel}
+        data-sending-label={status.sendingLabel}
+        class="btn-motion w-full h-13 px-6 rounded-lg bg-navy-brand text-white text-base font-semibold hover:bg-navy-hover transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
+      >
+        <span class="submit-label">{submitLabel}</span>
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </button>
+      {note && (
+        <p class="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+          <span class="material-symbols-outlined text-sm">lock</span>
+          {note}
+        </p>
+      )}
+    </div>
+  </form>
+
+  <!-- Shown after a successful submit -->
+  <div class="form-success animate-fade-in py-10 text-center" role="status" hidden>
+    <div class="mx-auto size-14 rounded-full bg-navy-brand/5 border border-navy-brand/20 grid place-items-center text-navy-brand">
+      <span class="material-symbols-outlined text-3xl">check</span>
+    </div>
+    <h3 class="mt-5 font-display text-2xl font-semibold text-navy-brand">{successTitle}</h3>
+    <p class="mt-2 text-sm text-text-muted leading-relaxed max-w-sm mx-auto">{successText}</p>
+    <button type="button" class="btn-motion form-again mt-6 h-11 px-6 rounded-lg border border-border-light text-sm font-semibold text-navy-brand hover:border-navy-brand transition-colors">
+      {status.againLabel}
+    </button>
+  </div>
+</div>
+
+<script>
+  import { buildGoogleFormBody, submitToGoogleForm } from '../../lib/googleForms';
+
+  // Every form built by FormRenderer on the page gets the same behavior.
+  document.querySelectorAll<HTMLElement>('.jyoc-form-wrap').forEach((wrap) => {
+    const form = wrap.querySelector<HTMLFormElement>('form.jyoc-form')!;
+    const success = wrap.querySelector<HTMLElement>('.form-success')!;
+    const errorBox = form.querySelector<HTMLElement>('.form-error')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const buttonLabel = button.querySelector<HTMLElement>('.submit-label')!;
+
+    // "Pick at least one" checkbox questions. Browsers can't enforce this, so we do.
+    function checkRequiredCheckboxGroups(): boolean {
+      let allOk = true;
+      form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-required-group]').forEach((group) => {
+        const ok = group.querySelector('input:checked') !== null;
+        group.querySelector<HTMLElement>('.group-error')!.hidden = ok;
+        if (!ok && allOk) group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!ok) allOk = false;
+      });
+      return allOk;
+    }
+    // "Other: ___" choices: show (and require) the text box only while "Other" is selected.
+    // A disabled box is skipped when sending, so stale "Other" text never reaches Google.
+    function syncOtherBoxes() {
+      form.querySelectorAll<HTMLElement>('.other-option').forEach((option) => {
+        const toggle = option.querySelector<HTMLInputElement>('.other-toggle')!;
+        const text = option.querySelector<HTMLInputElement>('.other-text')!;
+        text.hidden = !toggle.checked;
+        text.disabled = !toggle.checked;
+        text.required = toggle.checked;
+      });
+    }
+
+    form.addEventListener('change', (e) => {
+      syncOtherBoxes();
+      // Hide a group's "pick one" message as soon as something is ticked.
+      const group = (e.target as HTMLElement).closest('fieldset[data-required-group]');
+      if (group && group.querySelector('input:checked')) group.querySelector<HTMLElement>('.group-error')!.hidden = true;
+      // Move the cursor into the "Other" box right after picking "Other".
+      const target = e.target as HTMLInputElement;
+      if (target.classList.contains('other-toggle') && target.checked) {
+        target.closest('.other-option')!.querySelector<HTMLInputElement>('.other-text')!.focus();
+      }
+    });
+
+    function setSending(isSending: boolean) {
+      button.disabled = isSending;
+      buttonLabel.textContent = isSending ? button.dataset.sendingLabel! : button.dataset.label!;
+    }
+
+    // The browser checks required text boxes, radios, dropdowns, and email format first;
+    // "submit" only fires once those are all valid.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault(); // stay on the page
+      errorBox.hidden = true;
+      if (!checkRequiredCheckboxGroups()) return;
+
+      setSending(true);
+      try {
+        // 1. Turn the answers into "entry.123=value&entry.456=value..."
+        const body = buildGoogleFormBody(form);
+        // 2. Send them to the Google Form.
+        await submitToGoogleForm(form.dataset.endpoint ?? '', body);
+        // 3. Success: swap the form for the confirmation. Only now is the form cleared.
+        form.hidden = true;
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        form.reset();
+        syncOtherBoxes();
+      } catch (err) {
+        // Failure: keep every answer, show the error.
+        console.error('Form submit error:', err);
+        errorBox.hidden = false;
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } finally {
+        setSending(false);
+      }
+    });
+
+    // "Submit another response" (e.g. a parent signing up a second child).
+    wrap.querySelector('.form-again')!.addEventListener('click', () => {
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelectorAll('textarea').forEach((t) => t.dispatchEvent(new Event('input'))); // reset counters
+    });
+  });
+</script>

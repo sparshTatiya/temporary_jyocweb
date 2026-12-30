@@ -1,0 +1,25 @@
+---
+// Sidebar card: a title + a list of icon/title/text rows.
+interface Props {
+  title: string;
+  subtitle?: string;
+  items: { icon: string; title: string; text: string }[];
+}
+const { title, subtitle, items } = Astro.props;
+---
+
+<div class="bg-white rounded-xl border border-border-light p-6">
+  <h3 class="font-display text-lg font-semibold text-navy-brand">{title}</h3>
+  {subtitle && <p class="text-xs text-text-muted mt-0.5">{subtitle}</p>}
+  <ul class="mt-5 flex flex-col gap-4">
+    {items.map((item) => (
+      <li class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-xl text-navy-brand shrink-0">{item.icon}</span>
+        <div>
+          <p class="text-sm font-medium text-slate-900">{item.title}</p>
+          <p class="text-xs text-text-muted leading-relaxed">{item.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

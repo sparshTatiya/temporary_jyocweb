@@ -1,0 +1,40 @@
+---
+// A labeled single-line input. type="date" gives a date picker.
+// <ShortTextInput name="email" label="Email Address" type="email" required />
+import { fieldClass, labelClass, descriptionClass } from './fieldStyles';
+
+interface Props {
+  name: string;
+  label: string;
+  id?: string;
+  type?: 'text' | 'email' | 'tel' | 'number' | 'date';
+  description?: string;
+  placeholder?: string;
+  required?: boolean;
+  autocomplete?: string;
+  maxlength?: number;
+  max?: string;
+  class?: string;
+}
+const { name, label, type = 'text', description, placeholder, required = false, autocomplete, maxlength, max, class: className } = Astro.props;
+const id = Astro.props.id ?? `field-${name}`;
+---
+
+<div class={className}>
+  <label for={id} class={labelClass}>
+    {label}
+    {required && <span class="text-red-600" aria-hidden="true"> *</span>}
+  </label>
+  {description && <span class={descriptionClass}>{description}</span>}
+  <input
+    id={id}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    required={required}
+    autocomplete={autocomplete}
+    maxlength={maxlength}
+    max={max}
+    class:list={[fieldClass, 'h-12', type === 'date' && 'appearance-none']}
+  />
+</div>

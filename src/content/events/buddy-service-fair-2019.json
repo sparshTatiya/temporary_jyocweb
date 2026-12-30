@@ -1,0 +1,11 @@
+{
+  "title": "Buddy Service Fair",
+  "event_date": "2019-03-17",
+  "location": "JSMW",
+  "thumbnail": "/images/placeholders/placeholder-2.jpg",
+  "summary": "Buddies made cards, put together care packages for kids in the hospital, and assembled snack bags for homeless shelters.",
+  "is_buddy_event": true,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

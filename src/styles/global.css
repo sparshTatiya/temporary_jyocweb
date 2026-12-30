@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+  Design tokens, taken from the Google Stitch exports.
+  The names match Stitch's, so Stitch markup (bg-navy-brand, text-text-muted, font-display, ...)
+  works unchanged. Each color here becomes Tailwind classes: --color-navy-brand -> bg-navy-brand, text-navy-brand, ...
+*/
+@theme {
+  --color-navy-brand: #163258;
+  --color-navy-hover: #0f233e;
+  /* Readability update (board feedback): stronger contrast than the original Stitch palette. */
+  --color-surface-subtle: #f2f5f9; /* light navy-tinted section background (was near-white #fafafa) */
+  --color-border-light: #d9dfe7; /* card/divider borders (was #e8eaed, too faint) */
+  --color-text-muted: #3f4957; /* secondary text (was #5f6876, too light on white) */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Slightly larger small-text sizes so captions, labels, and card text are easy to read.
+     (Tailwind's defaults: xs 12px, sm 14px, base 16px, lg 18px.) */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem; /* 15px */
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem; /* 17px */
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem; /* 19px */
+  --text-lg--line-height: 1.6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Leaves room for the sticky header when jumping to #anchors. */
+    scroll-padding-top: 5rem;
+  }
+  /*
+    Scale the whole site up on bigger screens. Every size in the site is measured relative to
+    this base size ("rem"), so text, spacing, and the page width all grow together and the
+    content fills more of a large monitor instead of sitting small in the middle.
+  */
+  @media (min-width: 1280px) {
+    html {
+      font-size: 106.25%; /* 17px base (normal is 16px) */
+    }
+  }
+  @media (min-width: 1600px) {
+    html {
+      font-size: 118.75%; /* 19px base on large monitors */
+    }
+  }
+  /* Safety net: never allow sideways scrolling on phones. */
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Google's Material Symbols icon font: <span class="material-symbols-outlined">check</span> */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================================================================================
+   MOTION: subtle transitions that make the site feel polished.
+   Everything here turns off automatically for visitors who enable "Reduce motion".
+   ========================================================================================= */
+
+/* 1. Page-to-page: a quick cross-fade when clicking between pages (Chrome, Edge, Safari).
+      The header has its own name so it stays put instead of fading. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* 2. Scroll reveal: elements marked data-reveal fade up as they scroll into view.
+      Only active once the reveal script has started (html.reveal-ready), so if JavaScript
+      ever fails, content is simply shown normally. */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* 3. One-time entrance animations (hero on page load, panels/messages when they appear). */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease both;
+}
+
+/* 4. Buttons: lift slightly on hover, "press" on click. */
+.btn-motion {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-motion:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgb(22 50 88 / 0.35);
+}
+.btn-motion:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Accessibility: no motion for people who turned on "Reduce motion" in their device settings. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  html.reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
+  .btn-motion:hover,
+  .btn-motion:active {
+    transform: none;
+  }
+}
+
+/* Hides the scrollbar on horizontal carousels while keeping them scrollable. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

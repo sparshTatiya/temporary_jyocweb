@@ -1,0 +1,26 @@
+---
+// Optional small uppercase label + big navy heading + optional description,
+// used at the top of most sections.
+// <SectionHeading eyebrow="Calendar" title="Upcoming Events" />
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+  size?: 'md' | 'lg';
+}
+const { eyebrow, title, description, align = 'left', size = 'md' } = Astro.props;
+---
+
+<div data-reveal class:list={[align === 'center' ? 'text-center mx-auto' : '', description && 'max-w-2xl']}>
+  {eyebrow && <span class="text-xs uppercase tracking-widest font-semibold text-text-muted">{eyebrow}</span>}
+  <h2
+    class:list={[
+      'font-display font-bold text-navy-brand tracking-tight leading-tight mt-1',
+      size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-3xl',
+    ]}
+  >
+    {title}
+  </h2>
+  {description && <p class="mt-3 text-sm sm:text-base text-text-muted leading-relaxed">{description}</p>}
+</div>

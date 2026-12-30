@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+
+<footer class="w-full bg-white border-t border-border-light">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-border-light">
+      <!-- Logo & name -->
+      <div class="flex items-center gap-3.5">
+        <img src={site.logo} alt="" class="size-9 rounded-full border border-border-light shadow-sm" width="36" height="36" loading="lazy" />
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base text-navy-brand leading-none">{site.name}</span>
+          <span class="text-xs text-text-muted mt-1">{site.regions}</span>
+        </div>
+      </div>
+
+      <!-- Links (padded so each is an easy tap target on phones) -->
+      <nav class="flex flex-wrap items-center gap-x-6 sm:gap-x-8 -my-3">
+        {site.nav.map((link) => (
+          <a href={link.href} class="min-h-11 inline-flex items-center text-xs font-medium text-text-muted hover:text-navy-brand transition-colors">{link.label}</a>
+        ))}
+        <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" class="min-h-11 inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-navy-brand transition-colors">
+          <span class="material-symbols-outlined text-sm">photo_camera</span>
+          Instagram
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-text-muted text-center">
+      <p>© {year} {site.name} ({site.shortName}). All rights reserved.</p>
+      <p>
+        Supported by the{' '}
+        <a href={site.parentOrg.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-navy-brand">{site.parentOrg.name}</a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,122 @@
+---
+// Sign Up page (/signup): three tabs, each linkable directly:
+//   /signup#membership   /signup#buddy   /signup#events
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupPanel from '../components/signup/SignupPanel.astro';
+import InfoCard from '../components/signup/InfoCard.astro';
+import EventPicker from '../components/signup/EventPicker.astro';
+import FormRenderer from '../components/forms/FormRenderer.astro';
+import copy from '../data/copy.json';
+import membershipJson from '../data/forms/membership.json';
+import buddyJson from '../data/forms/buddy.json';
+import type { FormDefinition } from '../lib/forms';
+
+const membershipForm = membershipJson as FormDefinition;
+const buddyForm = buddyJson as FormDefinition;
+
+const text = copy.signup;
+---
+
+<BaseLayout title="Sign Up" description={text.description}>
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 pt-10 sm:pt-14 pb-20 sm:pb-24">
+    <!-- Header -->
+    <div data-reveal class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest text-navy-brand bg-navy-brand/5 px-3 py-1 rounded-md mb-3">{text.eyebrow}</span>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-navy-brand tracking-tight mb-4 text-balance">{text.title}</h1>
+      <p class="text-base sm:text-lg text-text-muted leading-relaxed">{text.description}</p>
+    </div>
+
+    <!-- Tabs: full-width 3-up on phones, compact pill bar on larger screens -->
+    <div class="flex justify-center mb-10">
+      <div role="tablist" aria-label="Sign-up type" class="grid grid-cols-3 w-full sm:w-auto sm:inline-flex p-1 gap-1 rounded-xl bg-surface-subtle border border-border-light">
+        {text.tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            data-tab={tab.id}
+            aria-controls={`panel-${tab.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class="signup-tab flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 h-16 sm:h-11 px-2 sm:px-5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 transition-colors hover:text-navy-brand aria-selected:bg-white aria-selected:text-navy-brand aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-border-light"
+          >
+            <span class="material-symbols-outlined text-xl sm:text-lg">{tab.icon}</span>
+            <span class="sm:hidden">{tab.shortLabel}</span>
+            <span class="hidden sm:inline">{tab.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tab 1: Membership -->
+    <SignupPanel id="membership" title={membershipForm.title} description={membershipForm.description}>
+      <FormRenderer
+        formId="membership"
+        fields={membershipForm.fields}
+        submitLabel={membershipForm.submitLabel}
+        note={text.privacyNote}
+        endpoint={membershipForm.gform_endpoint_url}
+        successTitle={membershipForm.successTitle}
+        successText={membershipForm.successText}
+      />
+      <InfoCard slot="aside" {...text.membership.sidebar} />
+    </SignupPanel>
+
+    <!-- Tab 2: Buddy Program (Little Buddies) -->
+    <SignupPanel id="buddy" title={buddyForm.title} description={buddyForm.description} hidden>
+      <FormRenderer
+        formId="buddy"
+        fields={buddyForm.fields}
+        submitLabel={buddyForm.submitLabel}
+        note={text.privacyNote}
+        endpoint={buddyForm.gform_endpoint_url}
+        successTitle={buddyForm.successTitle}
+        successText={buddyForm.successText}
+      />
+      <Fragment slot="aside">
+        <InfoCard {...text.buddy.sidebar} />
+        <div class="rounded-xl border border-navy-brand/20 bg-navy-brand/5 p-6">
+          <h3 class="font-display text-lg font-semibold text-navy-brand">{text.buddy.bigBuddy.title}</h3>
+          <p class="mt-2 text-sm text-text-muted leading-relaxed">{text.buddy.bigBuddy.text}</p>
+          <a href={text.buddy.bigBuddy.href} class="btn-motion mt-4 inline-flex items-center justify-center w-full h-11 rounded-lg bg-navy-brand text-white text-sm font-semibold hover:bg-navy-hover transition-colors">
+            {text.buddy.bigBuddy.linkLabel}
+          </a>
+        </div>
+      </Fragment>
+    </SignupPanel>
+
+    <!-- Tab 3: Upcoming Events -->
+    <SignupPanel id="events" title={text.events.title} description={text.events.description} hidden>
+      <EventPicker />
+      <InfoCard slot="aside" {...text.events.sidebar} />
+    </SignupPanel>
+  </div>
+</BaseLayout>
+
+<script>
+  // Tab switching. The URL hash (#membership, #buddy, #events) decides which tab is open,
+  // so links from Instagram, emails, or other pages can open a specific tab.
+  // Event links look like #events/<event-slug>; the part before the "/" picks the tab
+  // (EventPicker.astro reads the part after it).
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.signup-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.signup-panel'));
+  const tabIds = tabs.map((t) => t.dataset.tab!);
+
+  function openTab(hash: string) {
+    let id = hash.split('/')[0]; // "events/adopt-a-road" -> "events"
+    if (!tabIds.includes(id)) id = tabIds[0]; // unknown hash -> first tab
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    panels.forEach((p) => (p.hidden = p.id !== `panel-${id}`));
+  }
+
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      history.replaceState(null, '', `#${tab.dataset.tab}`); // update the URL without jumping
+      openTab(tab.dataset.tab!);
+    }),
+  );
+
+  // Handles links like the "Go to Membership" button, or the header menu while already on this page.
+  window.addEventListener('hashchange', () => openTab(location.hash.slice(1)));
+
+  openTab(location.hash.slice(1));
+</script>

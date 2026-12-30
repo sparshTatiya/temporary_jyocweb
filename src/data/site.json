@@ -1,0 +1,44 @@
+{
+  "name": "Jain Youth of the Capital",
+  "shortName": "JYOC",
+  "description": "Jain Youth of the Capital (JYOC) brings together Jain youth across Maryland, DC, and Virginia through community service, religious, and social activities.",
+  "logo": "/images/jyoc-logo.jpg",
+  "regions": "Washington DC • Maryland • Virginia",
+  "parentOrg": {
+    "name": "Jain Society of Metropolitan Washington",
+    "shortName": "JSMW",
+    "url": "https://jsmw.org"
+  },
+  "email": "JYOC@jainsocietyDC.org",
+  "socials": {
+    "instagram": "https://www.instagram.com/jainyouthofthecapital/"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Events",
+      "href": "/events"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "navCta": {
+    "label": "Sign Up",
+    "href": "/signup"
+  },
+  "contactForm": {
+    "_note": "web3formsKey: get it free at https://web3forms.com by entering the JYOC inbox email. It is safe to keep in this file (Web3Forms keys are public by design).",
+    "web3formsKey": "aa2bceef-10c3-4948-b259-93d76730836a",
+    "subjectPrefix": "[Question from JYOC Website]",
+    "fromName": "JYOC Website"
+  }
+}

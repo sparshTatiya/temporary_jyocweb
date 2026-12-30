@@ -1,0 +1,129 @@
+---
+// Events tab: a list of events that are open for registration (is_active_registration: true).
+// Picking one shows that event's own form. The questions are read automatically from the event's
+// Google Form link while the site builds (see src/lib/eventForms.ts).
+// Linking to /signup#events/<slug> pre-selects that event (the RSVP links do this).
+import copy from '../../data/copy.json';
+import site from '../../data/site.json';
+import FormRenderer from '../forms/FormRenderer.astro';
+import { getUpcomingEvents, formatEventDate } from '../../lib/events';
+import { getEventForm, type EventForm } from '../../lib/eventForms';
+
+const text = copy.signup.events;
+const events = (await getUpcomingEvents()).filter((e) => e.is_active_registration);
+
+// Build each event's form. If one can't be built, explain why in the build log and show a
+// friendly "not available yet" message for that event instead of breaking the whole site.
+const forms = new Map<string, EventForm | null>();
+for (const event of events) {
+  try {
+    forms.set(event.slug, await getEventForm(event));
+  } catch (err) {
+    console.warn(`[JYOC forms] ⚠ Registration unavailable for "${event.title}": ${(err as Error).message}`);
+    forms.set(event.slug, null);
+  }
+}
+---
+
+{events.length === 0 ? (
+  <div class="rounded-lg border border-border-light bg-surface-subtle p-6 text-center">
+    <p class="text-sm text-text-muted">{text.emptyText}</p>
+    <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-navy-brand hover:underline">
+      <span class="material-symbols-outlined text-base">photo_camera</span>
+      @jainyouthofthecapital
+    </a>
+  </div>
+) : (
+  <div>
+    <!-- Step 1: pick an event -->
+    <fieldset>
+      <legend class="block text-sm font-medium text-navy-brand mb-3">{text.pickerLabel}</legend>
+      <div class="flex flex-col gap-3">
+        {events.map((event) => (
+          <label class="flex items-start gap-4 p-4 rounded-lg border border-border-light bg-white cursor-pointer transition-colors hover:border-slate-300 has-checked:border-navy-brand has-checked:bg-navy-brand/5 has-focus-visible:ring-2 has-focus-visible:ring-navy-brand/30">
+            <input type="radio" name="event-choice" value={event.slug} class="event-choice mt-1 size-4 shrink-0 accent-navy-brand" />
+            {event.thumbnail && <img src={event.thumbnail} alt="" class="hidden sm:block size-16 rounded-md object-cover shrink-0" loading="lazy" />}
+            <span class="min-w-0">
+              <span class="block font-display font-semibold text-navy-brand">{event.title}</span>
+              <span class="mt-1 flex items-center gap-1.5 text-xs text-text-muted">
+                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                {formatEventDate(event)}
+              </span>
+              <span class="mt-0.5 flex items-center gap-1.5 text-xs text-text-muted">
+                <span class="material-symbols-outlined text-sm">location_on</span>
+                {event.location}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Step 2: that event's form -->
+    <p id="event-choose-hint" class="mt-8 text-center text-sm text-text-muted">{text.chooseHint}</p>
+    {events.map((event) => (
+      <div class="event-form animate-fade-in mt-8 pt-8 border-t border-border-light" data-event={event.slug} hidden>
+        <h3 class="font-display text-lg font-semibold text-navy-brand mb-6">{event.title}</h3>
+        {forms.get(event.slug) ? (
+          <FormRenderer
+            formId={`event-${event.slug}`}
+            fields={forms.get(event.slug)!.fields}
+            submitLabel={text.submitLabel}
+            note={copy.signup.privacyNote}
+            endpoint={forms.get(event.slug)!.endpoint}
+          />
+        ) : (
+          <div class="rounded-lg border border-border-light bg-surface-subtle p-6 text-center">
+            <p class="text-sm text-text-muted">{text.unavailableText}</p>
+            <a href={`mailto:${site.email}`} class="mt-2 inline-flex items-center min-h-11 text-sm font-semibold text-navy-brand hover:underline break-all">{site.email}</a>
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+)}
+
+<script>
+  const choices = Array.from(document.querySelectorAll<HTMLInputElement>('.event-choice'));
+  const forms = Array.from(document.querySelectorAll<HTMLElement>('.event-form'));
+  const hint = document.getElementById('event-choose-hint');
+
+  // Show only the form for the chosen event.
+  function showForm(slug: string) {
+    forms.forEach((f) => (f.hidden = f.dataset.event !== slug));
+    if (hint) hint.hidden = Boolean(slug);
+  }
+
+  // Picking an event also updates the address bar to that event's own link
+  // (/signup#events/<slug>), so the board can copy it straight from the browser.
+  choices.forEach((c) =>
+    c.addEventListener('change', () => {
+      showForm(c.value);
+      history.replaceState(null, '', `${location.pathname}#events/${c.value}`);
+    }),
+  );
+
+  // Which event does the link ask for? Supports both link styles:
+  //   /signup#events/<slug>          (current)
+  //   /signup?event=<slug>#events    (older)
+  function slugFromUrl(): string | null {
+    const [tab, slug] = location.hash.slice(1).split('/');
+    if (tab === 'events' && slug) return decodeURIComponent(slug);
+    return new URLSearchParams(location.search).get('event');
+  }
+
+  // Select the event from the link (or automatically if there's only one event).
+  function selectFromUrl(scroll: boolean) {
+    const wanted = slugFromUrl();
+    const choice = choices.find((c) => c.value === wanted) ?? (choices.length === 1 ? choices[0] : undefined);
+    if (!choice) return;
+    choice.checked = true;
+    showForm(choice.value);
+    // Coming from an event link: bring the chosen event into view.
+    if (scroll && wanted) choice.closest('label')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  selectFromUrl(true);
+  // Also handle event links clicked while already on this page.
+  window.addEventListener('hashchange', () => selectFromUrl(true));
+</script>

@@ -1,0 +1,11 @@
+{
+  "title": "First Buddy Event",
+  "event_date": "2017-05-07",
+  "location": "JSMW",
+  "thumbnail": "",
+  "summary": "Little and Big Buddies met through a scavenger hunt, then played icebreakers and games to get to know each other.",
+  "is_buddy_event": true,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

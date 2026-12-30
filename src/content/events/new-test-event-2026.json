@@ -1,0 +1,12 @@
+{
+  "title": "new test event",
+  "event_date": "2026-11-15",
+  "start_time": "21:30",
+  "location": "temple",
+  "thumbnail": "",
+  "summary": "new event",
+  "is_buddy_event": false,
+  "is_active_registration": false,
+  "google_form_url": "",
+  "form_schema_json": []
+}

@@ -1,0 +1,33 @@
+---
+// The admin page (/admin) where the board edits content. Settings: public/admin/config.yml
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keep the admin page out of search results -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>JYOC Admin</title>
+    <link rel="icon" href="/images/jyoc-logo.jpg" />
+    <!-- Where the CMS settings live (absolute path, so /admin and /admin/ both work) -->
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <!--
+      Sveltia CMS (https://sveltiacms.app): the editing app for the board.
+      It reads its settings from public/admin/config.yml (served at /admin/config.yml).
+
+      Security: the version is pinned (0.256.1), and "integrity" is a fingerprint of the exact file.
+      If the CDN ever served a different/tampered file, the browser would refuse to run it.
+      To upgrade: change the version in the URL AND recompute the integrity hash.
+    -->
+    <script
+      is:inline
+      src="https://unpkg.com/@sveltia/cms@0.256.1/dist/sveltia-cms.js"
+      integrity="sha384-LPT86oZkLhmoF84O1jKZBSaFJOVvKv8sjXDKap1SOaSwzbC8F6HH7rTJWekmAzG9"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

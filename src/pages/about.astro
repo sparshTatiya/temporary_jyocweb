@@ -1,0 +1,17 @@
+---
+// About page (/about). Each section is its own file in src/components/about/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from '../components/about/Intro.astro';
+import Values from '../components/about/Values.astro';
+import Board from '../components/about/Board.astro';
+import Impact from '../components/about/Impact.astro';
+import ClosingCta from '../components/about/ClosingCta.astro';
+---
+
+<BaseLayout title="About">
+  <Intro />
+  <Values />
+  <Board />
+  <Impact />
+  <ClosingCta />
+</BaseLayout>

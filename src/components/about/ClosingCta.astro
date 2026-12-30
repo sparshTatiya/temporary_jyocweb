@@ -1,0 +1,19 @@
+---
+import copy from '../../data/copy.json';
+const cta = copy.about.cta;
+---
+
+<section class="w-full border-t border-border-light py-20 bg-surface-subtle">
+  <div data-reveal class="max-w-7xl mx-auto px-6 sm:px-8 text-center">
+    <h2 class="font-display text-3xl font-bold text-navy-brand tracking-tight mb-4 text-balance">{cta.title}</h2>
+    <p class="text-sm sm:text-base text-text-muted max-w-xl mx-auto leading-relaxed mb-8">{cta.text}</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+      <a href={cta.primaryCta.href} class="btn-motion inline-flex items-center justify-center h-12 px-6 rounded-lg bg-navy-brand text-white text-sm font-semibold hover:bg-navy-hover transition-colors">
+        {cta.primaryCta.label}
+      </a>
+      <a href={cta.secondaryCta.href} class="btn-motion inline-flex items-center justify-center h-12 px-6 rounded-lg border border-border-light bg-white text-navy-brand text-sm font-semibold hover:border-navy-brand transition-colors">
+        {cta.secondaryCta.label}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+// Home page (/). Each section is its own file in src/components/home/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Mission from '../components/home/Mission.astro';
+import UpcomingEvents from '../components/home/UpcomingEvents.astro';
+import PastHighlights from '../components/home/PastHighlights.astro';
+import BuddyProgram from '../components/home/BuddyProgram.astro';
+import JoinSection from '../components/home/JoinSection.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <Mission />
+  <UpcomingEvents />
+  <PastHighlights />
+  <BuddyProgram />
+  <JoinSection />
+</BaseLayout>

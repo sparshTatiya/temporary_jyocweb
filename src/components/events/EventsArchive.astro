@@ -1,0 +1,176 @@
+---
+// Past events archive with year / type / search filters and a "Show more" button.
+//
+// How it works:
+// 1. At build time, EVERY past event is rendered as a card. Each card's wrapper
+//    gets data-* attributes (year, buddy, date, search text) describing it.
+// 2. In the browser, the <script> at the bottom reads the filter controls,
+//    hides cards that don't match, sorts the rest, and shows the first N.
+import copy from '../../data/copy.json';
+import EventCard from '../EventCard.astro';
+import { getPastEvents, getEventYear, eventStart } from '../../lib/events';
+
+const text = copy.events;
+const events = await getPastEvents();
+// Unique years, newest first, for the year buttons.
+const years = [...new Set(events.map((e) => getEventYear(e)))];
+
+const fieldClass =
+  'w-full h-11 rounded-lg bg-surface-subtle border border-border-light text-base sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-navy-brand focus:ring-1 focus:ring-navy-brand transition-colors';
+---
+
+<section id="archive" class="max-w-7xl mx-auto px-6 sm:px-8 pt-14 sm:pt-16 pb-20 sm:pb-24">
+  <h2 class="font-display text-2xl font-bold text-navy-brand tracking-tight mb-6">{text.archiveTitle}</h2>
+
+  <!-- Filter controls -->
+  <div data-reveal class="border border-border-light rounded-xl p-4 sm:p-5 mb-8 bg-white shadow-sm flex flex-col gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border-light pb-4">
+      <!-- Year buttons: one horizontal row that swipes on phones, wraps on larger screens -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Filter by year">
+        {['all', ...years].map((year) => (
+          <button
+            type="button"
+            data-year={year}
+            aria-pressed={year === 'all' ? 'true' : 'false'}
+            class="year-btn shrink-0 h-10 px-4 rounded-lg border border-border-light text-sm font-medium text-slate-600 hover:border-slate-300 hover:text-navy-brand transition-colors aria-pressed:bg-navy-brand aria-pressed:border-navy-brand aria-pressed:text-white"
+          >
+            {year === 'all' ? text.allYearsLabel : year}
+          </button>
+        ))}
+      </div>
+      <p class="text-xs text-text-muted shrink-0" aria-live="polite">
+        Showing <span id="shown-count" class="font-semibold text-slate-900">0</span> of{' '}
+        <span id="match-count" class="font-semibold text-slate-900">{events.length}</span> events
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-12 gap-3">
+      <!-- Search -->
+      <label class="relative col-span-2 md:col-span-6 lg:col-span-7">
+        <span class="sr-only">Search events</span>
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-lg pointer-events-none">search</span>
+        <input id="event-search" type="search" placeholder={text.searchPlaceholder} class:list={[fieldClass, 'pl-10 pr-3 placeholder:text-slate-400']} />
+      </label>
+      <!-- Event type -->
+      <label class="relative md:col-span-3">
+        <span class="sr-only">Event type</span>
+        <select id="event-type" class:list={[fieldClass, 'appearance-none pl-3 pr-9 cursor-pointer']}>
+          {text.typeOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-text-muted text-lg pointer-events-none">expand_more</span>
+      </label>
+      <!-- Sort -->
+      <label class="relative md:col-span-3 lg:col-span-2">
+        <span class="sr-only">Sort order</span>
+        <select id="event-sort" class:list={[fieldClass, 'appearance-none pl-3 pr-9 cursor-pointer']}>
+          {text.sortOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-text-muted text-lg pointer-events-none">expand_more</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-page-size={text.pageSize}>
+    {events.map((event) => (
+      <div
+        class="archive-item"
+        data-year={getEventYear(event)}
+        data-buddy={String(event.is_buddy_event)}
+        data-time={eventStart(event).getTime()}
+        data-search={`${event.title} ${event.location} ${event.summary}`.toLowerCase()}
+      >
+        <EventCard event={event} variant="archive" class="h-full" />
+      </div>
+    ))}
+  </div>
+
+  <!-- Shown when nothing matches -->
+  <div id="archive-empty" hidden class="animate-fade-in rounded-xl border border-border-light p-10 text-center">
+    <p class="text-sm text-text-muted">{text.emptyText}</p>
+    <button id="clear-filters" type="button" class="btn-motion mt-4 h-11 px-5 rounded-lg border border-border-light text-sm font-semibold text-navy-brand hover:border-navy-brand transition-colors">
+      {text.clearLabel}
+    </button>
+  </div>
+
+  <div class="mt-10 text-center">
+    <button id="show-more" type="button" hidden class="btn-motion h-12 px-7 rounded-lg border border-border-light text-sm font-semibold text-navy-brand hover:border-navy-brand transition-colors">
+      {text.showMoreLabel}
+    </button>
+  </div>
+</section>
+
+<script>
+  const grid = document.getElementById('archive-grid')!;
+  const items = Array.from(grid.querySelectorAll<HTMLElement>('.archive-item'));
+  const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.year-btn'));
+  const searchInput = document.getElementById('event-search') as HTMLInputElement;
+  const typeSelect = document.getElementById('event-type') as HTMLSelectElement;
+  const sortSelect = document.getElementById('event-sort') as HTMLSelectElement;
+  const showMoreBtn = document.getElementById('show-more')!;
+  const emptyState = document.getElementById('archive-empty')!;
+  const pageSize = Number(grid.dataset.pageSize) || 9;
+
+  // The current filter settings.
+  const state = { year: 'all', type: 'all', query: '', sort: 'newest', limit: pageSize };
+
+  function render() {
+    // 1. Keep only the cards that match every filter.
+    const matches = items.filter((item) => {
+      const yearOk = state.year === 'all' || item.dataset.year === state.year;
+      const typeOk = state.type === 'all' || item.dataset.buddy === 'true';
+      const searchOk = item.dataset.search!.includes(state.query);
+      return yearOk && typeOk && searchOk;
+    });
+
+    // 2. Sort them by date.
+    matches.sort((a, b) => {
+      const diff = Number(b.dataset.time) - Number(a.dataset.time);
+      return state.sort === 'newest' ? diff : -diff;
+    });
+
+    // 3. Hide everything, then re-add the matches in order, showing only the first `limit`.
+    items.forEach((item) => (item.hidden = true));
+    matches.forEach((item, i) => {
+      grid.appendChild(item); // moves the card to the end, which puts them in sorted order
+      item.hidden = i >= state.limit;
+    });
+
+    // 4. Update the counter, "Show more" button, and empty message.
+    const shown = Math.min(matches.length, state.limit);
+    document.getElementById('shown-count')!.textContent = String(shown);
+    document.getElementById('match-count')!.textContent = String(matches.length);
+    showMoreBtn.hidden = matches.length <= state.limit;
+    emptyState.hidden = matches.length > 0;
+  }
+
+  // Any filter change starts back at the first page of results.
+  function update(changes: Partial<typeof state>) {
+    Object.assign(state, { limit: pageSize }, changes);
+    render();
+  }
+
+  yearButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      yearButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      update({ year: btn.dataset.year! });
+    }),
+  );
+  searchInput.addEventListener('input', () => update({ query: searchInput.value.trim().toLowerCase() }));
+  typeSelect.addEventListener('change', () => update({ type: typeSelect.value }));
+  sortSelect.addEventListener('change', () => update({ sort: sortSelect.value }));
+
+  showMoreBtn.addEventListener('click', () => {
+    state.limit += pageSize;
+    render();
+  });
+
+  document.getElementById('clear-filters')!.addEventListener('click', () => {
+    searchInput.value = '';
+    typeSelect.value = 'all';
+    yearButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.year === 'all')));
+    update({ year: 'all', type: 'all', query: '' });
+  });
+
+  render();
+</script>

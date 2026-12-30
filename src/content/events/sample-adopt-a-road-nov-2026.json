@@ -1,0 +1,12 @@
+{
+  "title": "JYOC Adopt-a-Road",
+  "event_date": "2026-11-22",
+  "start_time": "10:00",
+  "location": "JSMW Temple, Beltsville, MD",
+  "thumbnail": "/images/placeholders/placeholder-3.jpg",
+  "summary": "SAMPLE EVENT. Help keep the roads around our temple clean. Service hours provided.",
+  "is_buddy_event": false,
+  "is_active_registration": true,
+  "google_form_url": "",
+  "form_schema_json": []
+}

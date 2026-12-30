@@ -1,0 +1,174 @@
+# Sveltia CMS settings: what the board can edit at /admin, and how.
+# Docs: https://sveltiacms.app/en/docs
+#
+# Every field here must match the JSON files AND the rules in src/content.config.ts.
+# If you add a field to an event's JSON, add it here too (and vice versa).
+
+# Where edits are saved. Until the GitHub repo exists, use "Work with Local Repository" on the
+# login screen to edit the files on this computer instead.
+backend:
+  name: github
+  repo: JYOC-ORG/jyoc-website # TODO: replace with the real GitHub org/repo once created
+  branch: main
+  # base_url: https://<login-helper>.workers.dev  # TODO: set when the Cloudflare login helper exists
+
+app_title: JYOC Admin
+logo:
+  src: /images/jyoc-logo.jpg
+site_url: https://jyoc.jsmw.org
+display_url: https://jyoc.jsmw.org
+
+# Uploaded photos are saved here and shown on the site from /images/uploads/...
+media_folder: public/images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000 # 15 MB (phone photos)
+      slugify_filename: true # "IMG 1234 (1).JPG" -> "img-1234-1.webp"
+      transformations:
+        # Shrink + convert every uploaded photo so the site stays fast on phones.
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  # ------------------------------------------------------------------ EVENTS
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Past and upcoming JYOC events. Upcoming events show on the Home page; past events go to the Events archive automatically.
+    folder: src/content/events
+    extension: json
+    format: json
+    create: true
+    delete: true
+    # File name for NEW events, which also becomes the event's link: /signup#events/<file name>
+    # e.g. "Winter Clothing Drive" created in 2026 -> winter-clothing-drive-2026
+    slug: "{{slug}}-{{year}}"
+    identifier_field: title
+    summary: "{{title}} — {{event_date | date('MMM D, YYYY')}}"
+    sortable_fields:
+      fields: [event_date, title]
+      default:
+        field: event_date
+        direction: descending
+    view_filters:
+      filters:
+        - name: open_registration
+          label: Open for registration
+          field: is_active_registration
+          eq: true
+        - name: buddy_events
+          label: Buddy events
+          field: is_buddy_event
+          eq: true
+    fields:
+      - name: title
+        label: Event name
+        widget: string
+        required: true
+      - name: event_date
+        label: Date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD # saved like 2026-11-22
+        required: true
+      - name: start_time
+        label: Start time
+        widget: datetime
+        type: time
+        format: HH:mm # saved like 14:00
+        required: false
+        hint: Optional. Eastern time. Leave empty if there's no set start time.
+      - name: location
+        label: Location
+        widget: string
+        required: true
+        hint: e.g. JSMW Temple, Beltsville, MD
+      - name: thumbnail
+        label: Photo
+        widget: image
+        required: false
+        hint: Shown on the event card. Landscape photos look best. Leave empty to show the JYOC logo.
+      - name: summary
+        label: Short description
+        widget: text
+        required: true
+        hint: 1–3 sentences. Shown on the event card.
+      - name: is_buddy_event
+        label: Buddy Program event
+        widget: boolean
+        default: false
+        hint: Turn on if Little Buddies took part. It will also appear under "Past Buddy Events" on the Home page.
+      - name: is_active_registration
+        label: Open for registration
+        widget: boolean
+        default: false
+        hint: Turn on to list this event on the Sign Up page. It needs a Google Form link (below).
+      - name: google_form_url
+        label: Google Form link
+        widget: string
+        required: false
+        hint: >-
+          In the Google Form, click "Send" → the link tab, and paste that link here. The website builds
+          the sign-up form from it automatically. The form must not require sign-in. If you edit the
+          Google Form later, rebuild the site so the website picks up the changes.
+        pattern: ['^$|^https://(docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/(viewform|formResponse)|forms\.gle/[A-Za-z0-9]+)', 'Must be a Google Form share link (docs.google.com/forms/d/e/… or forms.gle/…)']
+      - name: form_schema_json
+        label: Custom questions (Tech Lead, optional)
+        label_singular: Question
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{question}} ({{type}})"
+        hint: Leave EMPTY. Questions come from the Google Form link automatically. Only fill this in to override them, and ask the Tech Lead first.
+        fields:
+          - { name: id, label: Google entry id, widget: string, required: false, hint: 'e.g. entry.1060983626 (leave empty for a section heading)' }
+          - { name: question, label: Question, widget: string }
+          - name: type
+            label: Type
+            widget: select
+            options:
+              - { label: Short answer, value: short_answer }
+              - { label: Paragraph, value: paragraph }
+              - { label: Multiple choice, value: radio }
+              - { label: Checkboxes, value: checkbox }
+              - { label: Dropdown, value: dropdown }
+              - { label: Date, value: date }
+              - { label: Section heading, value: section }
+          - { name: required, label: Required, widget: boolean, default: false }
+          - { name: options, label: Choices, widget: list, required: false, hint: Exact text from the Google Form. }
+          - { name: hasOther, label: 'Has an "Other" choice', widget: boolean, default: false }
+          - { name: description, label: Help text, widget: string, required: false }
+          - name: inputType
+            label: Keyboard type (short answers)
+            widget: select
+            required: false
+            options: [text, email, tel, number]
+          - { name: placeholder, label: Placeholder, widget: string, required: false }
+          - { name: half, label: Half width, widget: boolean, default: false }
+
+  # ------------------------------------------------------------------ BOARD
+  - name: board
+    label: Board Members
+    description: The board shown on the About page. Drag to reorder; the order here is the order on the site.
+    files:
+      - name: board
+        label: Current Board
+        file: src/data/board.json
+        format: json
+        fields:
+          - name: members
+            label: Board members
+            label_singular: Board member
+            widget: list
+            root: true # the file is just the list (no wrapper object)
+            summary: "{{full_name}} — {{role}}"
+            fields:
+              - { name: full_name, label: Full name, widget: string }
+              - { name: role, label: Role, widget: string, hint: 'e.g. Chair, Vice Chair, Events Co-Lead' }
+              - { name: profile_photo, label: Photo, widget: image, required: false, hint: A square headshot works best. Leave empty to show the JYOC logo. }
+              - { name: bio, label: Short bio, widget: text, required: false }

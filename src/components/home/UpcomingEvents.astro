@@ -1,0 +1,36 @@
+---
+import copy from '../../data/copy.json';
+import site from '../../data/site.json';
+import SectionHeading from '../SectionHeading.astro';
+import EventCard from '../EventCard.astro';
+import { getUpcomingEvents } from '../../lib/events';
+
+const text = copy.home.upcoming;
+const events = await getUpcomingEvents(3); // the next 3 events, soonest first
+---
+
+<section id="events" class="w-full py-20 sm:py-28 bg-surface-subtle border-b border-border-light">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} />
+      <a href={text.link.href} class="inline-flex items-center gap-1.5 self-start sm:self-auto py-2 text-xs font-semibold uppercase tracking-wider text-navy-brand hover:underline">
+        {text.link.label}
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </a>
+    </div>
+
+    {events.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {events.map((event) => <EventCard event={event} variant="upcoming" />)}
+      </div>
+    ) : (
+      <div class="rounded-xl bg-white border border-border-light p-8 text-center">
+        <p class="text-sm text-text-muted">{text.emptyText}</p>
+        <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-navy-brand hover:underline">
+          <span class="material-symbols-outlined text-base">photo_camera</span>
+          @jainyouthofthecapital
+        </a>
+      </div>
+    )}
+  </div>
+</section>

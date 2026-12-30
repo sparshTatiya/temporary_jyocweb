@@ -1,0 +1,124 @@
+{
+  "_source": "Google Form 'Little Buddies Application Form': https://docs.google.com/forms/d/e/1FAIpQLSfWnZm2vL9eJ71nhcGRdn9iaWMqJBGGLkjlGCZQfQYWUrSGEQ/viewform . Entry ids and option text must match the Google Form exactly. Question order/labels on the website can differ.",
+  "title": "Little Buddy Application",
+  "description": "For younger Jains ages 7–12. A parent or guardian should fill this out.",
+  "submitLabel": "Sign Up as a Little Buddy",
+  "gform_endpoint_url": "https://docs.google.com/forms/d/e/1FAIpQLSfWnZm2vL9eJ71nhcGRdn9iaWMqJBGGLkjlGCZQfQYWUrSGEQ/formResponse",
+  "successTitle": "Thank you!",
+  "successText": "Thanks for filling out this form and being a part of this! We're going to try our best to plan some awesome activities for everyone to enjoy.",
+  "fields": [
+    {
+      "id": "entry.488784516",
+      "question": "Child First Name",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.692093843",
+      "question": "Child Last Name",
+      "type": "short_answer",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.1673025314",
+      "question": "Child's Birthday",
+      "type": "date",
+      "required": true,
+      "half": true
+    },
+    {
+      "id": "entry.726262760",
+      "question": "Child's Email (optional)",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "email"
+    },
+    {
+      "id": "entry.1935109852",
+      "question": "Grade",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th",
+        "5th",
+        "6th",
+        "7th",
+        "8th"
+      ]
+    },
+    {
+      "id": "entry.1855919303",
+      "question": "Pathshala Class",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "E1",
+        "Not in Pathshala"
+      ]
+    },
+    {
+      "id": "entry.555386311",
+      "question": "Parent 1 - Name (last, first)",
+      "type": "short_answer",
+      "required": true
+    },
+    {
+      "id": "entry.1888315353",
+      "question": "Parent 1 - Email",
+      "type": "short_answer",
+      "required": true,
+      "half": true,
+      "inputType": "email"
+    },
+    {
+      "id": "entry.230405261",
+      "question": "Parent 1 - Phone Number",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "tel",
+      "placeholder": "(123)-456-7890"
+    },
+    {
+      "id": "entry.447464278",
+      "question": "Parent 2 - Name (last, first)",
+      "type": "short_answer",
+      "required": false
+    },
+    {
+      "id": "entry.479440918",
+      "question": "Parent 2 - Email",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "email"
+    },
+    {
+      "id": "entry.191397667",
+      "question": "Parent 2 - Phone Number",
+      "type": "short_answer",
+      "required": false,
+      "half": true,
+      "inputType": "tel",
+      "placeholder": "(123)-456-7890"
+    },
+    {
+      "id": "entry.107750532",
+      "question": "Comments, questions, or concerns?",
+      "type": "paragraph",
+      "required": false
+    }
+  ]
+}

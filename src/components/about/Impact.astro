@@ -1,0 +1,23 @@
+---
+import copy from '../../data/copy.json';
+import SectionHeading from '../SectionHeading.astro';
+const impact = copy.about.impact;
+---
+
+<section class="w-full border-t border-border-light py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="mb-12 sm:mb-16">
+      <SectionHeading title={impact.title} description={impact.text} />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12">
+      {impact.stats.map((stat) => (
+        <div data-reveal class="border-l-2 border-navy-brand pl-6">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-navy-brand tracking-tight">{stat.value}</div>
+          <p class="text-sm font-semibold text-slate-900 mt-2">{stat.label}</p>
+          <p class="text-xs text-text-muted mt-1 leading-normal">{stat.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

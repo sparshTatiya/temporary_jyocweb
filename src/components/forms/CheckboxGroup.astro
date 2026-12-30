@@ -1,0 +1,41 @@
+---
+// Pick-any question, shown as toggle chips. Checked chips turn navy (pure CSS, no JavaScript).
+// All checked boxes share the same name, so the form sends one "entry.123=value" per checked option.
+// Browsers can't require "at least one" checkbox on their own, so FormRenderer checks
+// [data-required-group] fieldsets itself and shows the .group-error message.
+// <CheckboxGroup name="entry.123" label="Interests" options={['Service', 'Social']} />
+import { labelClass, descriptionClass } from './fieldStyles';
+import OtherOption from './OtherOption.astro';
+import copy from '../../data/copy.json';
+
+interface Props {
+  name: string;
+  label: string;
+  options: string[];
+  description?: string;
+  hasOther?: boolean;
+  required?: boolean;
+  class?: string;
+}
+const { name, label, options, description, hasOther = false, required = false, class: className } = Astro.props;
+---
+
+<fieldset class={className} data-required-group={required ? 'true' : undefined}>
+  <legend class={labelClass}>
+    {label}
+    {required && <span class="text-red-600" aria-hidden="true"> *</span>}
+  </legend>
+  {description && <span class={descriptionClass}>{description}</span>}
+  <div class="flex flex-wrap gap-2">
+    {options.map((option) => (
+      <label class="group inline-flex items-center gap-1.5 min-h-11 px-4 rounded-lg border border-border-light bg-white text-sm text-slate-700 cursor-pointer select-none transition-colors hover:border-slate-300 has-checked:bg-navy-brand has-checked:border-navy-brand has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-navy-brand/30">
+        <input type="checkbox" name={name} value={option} class="sr-only" />
+        <!-- Wrapper span: Google's icon CSS would override "hidden" if it were on the icon itself -->
+        <span class="hidden group-has-checked:inline-flex"><span class="material-symbols-outlined text-base">check</span></span>
+        {option}
+      </label>
+    ))}
+    {hasOther && <OtherOption name={name} inputType="checkbox" />}
+  </div>
+  {required && <p class="group-error mt-2 text-sm text-red-700" hidden>{copy.signup.status.checkboxRequired}</p>}
+</fieldset>

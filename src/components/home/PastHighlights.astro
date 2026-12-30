@@ -1,0 +1,43 @@
+---
+import copy from '../../data/copy.json';
+import SectionHeading from '../SectionHeading.astro';
+import EventCard from '../EventCard.astro';
+import { getPastEvents } from '../../lib/events';
+
+const text = copy.home.past;
+const events = await getPastEvents(6); // the 6 most recent past events
+---
+
+<section class="w-full py-20 sm:py-28 bg-white border-b border-border-light">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="flex items-end justify-between gap-4 mb-10">
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} />
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="past-prev" aria-label="Previous" class="size-11 sm:size-10 rounded-md border border-border-light flex items-center justify-center text-text-muted hover:text-navy-brand hover:border-slate-400 transition-colors">
+          <span class="material-symbols-outlined text-base">chevron_left</span>
+        </button>
+        <button id="past-next" aria-label="Next" class="size-11 sm:size-10 rounded-md border border-border-light flex items-center justify-center text-text-muted hover:text-navy-brand hover:border-slate-400 transition-colors">
+          <span class="material-symbols-outlined text-base">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Swipeable row of cards. Each card snaps into place. -->
+    <div id="past-track" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar">
+      {events.map((event) => (
+        <EventCard event={event} variant="past" class="w-[85%] sm:w-[340px] md:w-[380px] shrink-0 snap-start" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Arrow buttons scroll the row by one card.
+  const track = document.getElementById('past-track')!;
+  const step = () => {
+    const card = track.children[0] as HTMLElement | undefined;
+    return card ? card.offsetWidth + 24 : 320;
+  };
+  document.getElementById('past-prev')!.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  document.getElementById('past-next')!.addEventListener('click', () => track.scrollBy({ left: step() }));
+</script>

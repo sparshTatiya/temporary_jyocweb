@@ -1,0 +1,44 @@
+---
+// The "Other: ___" choice used by RadioGroup and CheckboxGroup.
+// Google Forms expects, when "Other" is picked:
+//   entry.123=__other_option__  AND  entry.123.other_option_response=<what they typed>
+// The text box starts disabled (so it's never sent); FormRenderer's script enables it,
+// shows it, and makes it required only while "Other" is selected.
+import { fieldClass } from './fieldStyles';
+
+interface Props {
+  name: string;
+  inputType: 'radio' | 'checkbox';
+  required?: boolean;
+}
+const { name, inputType, required = false } = Astro.props;
+const isRadio = inputType === 'radio';
+---
+
+<div class="other-option col-span-full w-full">
+  <label
+    class:list={[
+      'group inline-flex items-center gap-3 min-h-11 px-4 rounded-lg border border-border-light bg-white text-sm text-slate-700 cursor-pointer select-none transition-colors hover:border-slate-300 has-focus-visible:ring-2 has-focus-visible:ring-navy-brand/30',
+      isRadio ? 'w-full min-h-12 has-checked:border-navy-brand has-checked:bg-navy-brand/5' : 'has-checked:bg-navy-brand has-checked:border-navy-brand has-checked:text-white',
+    ]}
+  >
+    {isRadio ? (
+      <input type="radio" name={name} value="__other_option__" required={required} class="other-toggle size-4 shrink-0 accent-navy-brand" />
+    ) : (
+      <>
+        <input type="checkbox" name={name} value="__other_option__" class="other-toggle sr-only" />
+        <span class="hidden group-has-checked:inline-flex"><span class="material-symbols-outlined text-base">check</span></span>
+      </>
+    )}
+    Other
+  </label>
+  <input
+    type="text"
+    name={`${name}.other_option_response`}
+    aria-label="Please specify"
+    placeholder="Please specify"
+    disabled
+    hidden
+    class:list={[fieldClass, 'other-text h-12 mt-2']}
+  />
+</div>
